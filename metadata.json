@@ -1,0 +1,6 @@
+{
+  "name": "قمرية — رسائل شعور متحركة",
+  "description": "منصة عربية لصناعة رسائل حب وتهنئة رقمية متحركة بختم شمعي يُكسر، حبر يظهر أثناء القراءة، ومفاجأة مجرة الحب التفاعلية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

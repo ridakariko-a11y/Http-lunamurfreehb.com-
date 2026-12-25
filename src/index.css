@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender-canvas: #eae4fa;
+  --color-lavender-soft: #f5f2fd;
+  --color-lavender-deep: #d9cff6;
+  --color-parchment: #faf6ee;
+  --color-parchment-warm: #f2eadb;
+  --color-ink: #221d4a;
+  --color-ink-muted: #534c78;
+  --color-indigo-accent: #39317f;
+  --color-indigo-hover: #2c2467;
+  --color-gold-warm: #f4c96b;
+  --color-gold-hover: #eab84b;
+  --color-midnight: #0b0e24;
+
+  --font-display: "Playfair Display", "Amiri", Georgia, serif;
+  --font-sans: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-hand: "Caveat", "Aref Ruqaa", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-lavender-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 60% 42% at 10% 10%, rgba(255, 255, 255, 0.72), transparent 68%),
+      radial-gradient(ellipse 52% 38% at 92% 24%, rgba(255, 255, 255, 0.62), transparent 66%),
+      radial-gradient(ellipse 65% 48% at 50% 88%, rgba(202, 189, 244, 0.72), transparent 72%),
+      #e6def9;
+  }
+
+  [dir="rtl"] {
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  }
+
+  [dir="rtl"] .font-display-rtl {
+    font-family: "Amiri", Georgia, serif;
+  }
+
+  [dir="rtl"] .font-hand-rtl {
+    font-family: "Aref Ruqaa", "Amiri", serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Tactile storybook card edge shadow matching Lunamur */
+.story-card {
+  background-color: #faf6ee;
+  border: 1.5px solid #221d4a;
+  box-shadow: 0 5px 0 #221d4a;
+}
+
+.story-card-soft {
+  background-color: #faf6ee;
+  border: 1.5px solid #221d4a;
+  box-shadow: 0 3px 0 #221d4a;
+}
+
+.story-btn-primary {
+  background-color: #39317f;
+  color: #f9d889;
+  border: 1.5px solid #221d4a;
+  box-shadow: 0 4px 0 #221d4a;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease;
+}
+
+.story-btn-primary:hover {
+  background-color: #2e276b;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #221d4a;
+}
+
+.story-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #221d4a;
+}
+
+.story-btn-gold {
+  background-color: #f4c96b;
+  color: #221d4a;
+  border: 1.5px solid #221d4a;
+  box-shadow: 0 4px 0 #221d4a;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease;
+}
+
+.story-btn-gold:hover {
+  background-color: #eab84b;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #221d4a;
+}
+
+.story-btn-gold:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #221d4a;
+}
+
+.story-btn-ghost {
+  background-color: #ffffff;
+  color: #221d4a;
+  border: 1.5px solid #221d4a;
+  box-shadow: 0 3px 0 #221d4a;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease;
+}
+
+.story-btn-ghost:hover {
+  background-color: #f5f2fd;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #221d4a;
+}
+
+.story-btn-ghost:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #221d4a;
+}
+
+/* Subtle paper texture grain for envelopes & folded letter */
+.paper-texture {
+  background-color: #f7f4ef;
+  background-image:
+    radial-gradient(rgba(34, 29, 74, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 0);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Animations */
+@keyframes floatDust {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-16px) translateX(6px);
+    opacity: 0.95;
+  }
+}
+
+.animate-float-dust {
+  animation: floatDust 7.5s ease-in-out infinite;
+}
+
+@keyframes gentleEnvelopeTilt {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+.animate-envelope-idle {
+  animation: gentleEnvelopeTilt 5.5s ease-in-out infinite;
+}
+
+@keyframes inkWordFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(1.5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-ink-appear {
+  animation: inkWordFade 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes unfoldPaper {
+  0% {
+    transform: perspective(1100px) rotateX(-75deg) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1100px) rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-unfold-paper {
+  transform-origin: center center;
+  animation: unfoldPaper 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sealCrackLeft {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-36px, 28px) rotate(-30deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes sealCrackRight {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(36px, 28px) rotate(26deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.animate-crack-left {
+  animation: sealCrackLeft 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-crack-right {
+  animation: sealCrackRight 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes flapOpen {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(170deg);
+  }
+}
+
+.animate-flap-open {
+  transform-origin: top center;
+  animation: flapOpen 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-dust,
+  .animate-envelope-idle,
+  .animate-ink-appear,
+  .animate-unfold-paper,
+  .animate-crack-left,
+  .animate-crack-right,
+  .animate-flap-open {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
